@@ -1,0 +1,174 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>HKState — Where Your Dream Home Begins</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link href="{% static 'css/style.css' %}" rel="stylesheet">
+
+  <style>
+    .hero-section { position: relative; height: 600px; overflow: hidden; }
+    .hero-section img.hero-img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-overlay { position: absolute; top: 0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.5); z-index:1; }
+    .hero-content { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:2; width:100%; max-width:1200px; padding:0 15px; }
+    .hero-form .card { background-color: rgba(0,123,255,0.9); }
+    @media (max-width:991px) { .hero-section { height:auto; padding:60px 0; } .hero-content .row { flex-direction: column-reverse; } .hero-form .card { margin-top:30px; } }
+  </style>
+</head>
+<body class="bg-light">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="/">HKState</a>
+    <div class="d-none d-md-flex align-items-center">
+      <span class="text-muted me-3">Where Your Dream Home Begins</span>
+      <a class="btn btn-outline-dark btn-sm" href="/admin-panel/">Admin Panel</a>
+    </div>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MESSAGES -->
+<div class="container mt-3">
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-{{ message.tags }} py-2">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+</div>
+
+<!-- HERO -->
+<section class="hero-section">
+  <img src="{% static 'images/hero.jpeg' %}" alt="HKState Hero" class="hero-img">
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <div class="row align-items-center">
+      <div class="col-lg-7 text-white">
+        <h1 class="display-5 fw-bold">HKState</h1>
+        <p class="lead">Where Your Dream Home Begins</p>
+        <div class="mt-3 text-white-50">
+          <p class="mb-1"><strong>Professional Realty · Trusted Advice · Modern Listings</strong></p>
+          <p class="small">We help you find modern, secure, and value-led properties in your preferred location.</p>
+        </div>
+        <div class="row g-2 mt-4">
+          <div class="col-6 col-md-4">
+            <div class="d-flex align-items-start gap-2"><i class="bi bi-building fs-4"></i><div class="small">Verified Projects</div></div>
+          </div>
+          <div class="col-6 col-md-4">
+            <div class="d-flex align-items-start gap-2"><i class="bi bi-people fs-4"></i><div class="small">Trusted Realtors</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card hero-form shadow-lg text-white">
+          <div class="card-body">
+            <h5 class="card-title fw-bold">Get Free Consultation</h5>
+            <p class="small text-white-50 mb-3">Fill in details and our expert will contact you.</p>
+            <form method="post">
+              {% csrf_token %}
+              <input type="hidden" name="form_type" value="contact">
+              <input type="text" name="fullname" class="form-control form-control-lg mb-2" placeholder="Full name" required>
+              <input type="email" name="email" class="form-control form-control-lg mb-2" placeholder="Email" required>
+              <input type="text" name="mobile" class="form-control form-control-lg mb-2" placeholder="Mobile">
+              <input type="text" name="city" class="form-control form-control-lg mb-2" placeholder="City">
+              <textarea name="message" class="form-control mb-2" rows="2" placeholder="Message (optional)"></textarea>
+              <button class="btn btn-light btn-lg w-100 mt-2">Request Consultation</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="container py-5">
+  <h4 class="fw-bold mb-4">Our Projects</h4>
+  <div class="row g-3">
+    {% for project in projects %}
+    <div class="col-md-4">
+      <div class="card h-100">
+        {% if project.image %}
+          <img src="{{ project.image.url }}" class="card-img-top" style="height:200px;object-fit:cover;" alt="{{ project.name }}">
+        {% else %}
+          <img src="{% static 'images/project1.jpg' %}" class="card-img-top" style="height:200px;object-fit:cover;" alt="Project Image">
+        {% endif %}
+        <div class="card-body">
+          <h6 class="fw-bold">{{ project.name }}</h6>
+          <p class="small text-muted mb-2">{{ project.description|truncatewords:20 }}</p>
+          <button class="btn btn-outline-secondary btn-sm">Read More</button>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+      <p class="text-muted">No projects yet. Add from /admin-panel/add-project/</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- HAPPY CLIENTS -->
+<section class="container py-5">
+  <h4 class="fw-bold mb-4">Happy Clients</h4>
+  <div class="row g-3">
+    {% for client in clients %}
+    <div class="col-md-3">
+      <div class="text-center bg-white p-3 rounded shadow-sm h-100">
+        {% if client.image %}
+          <img src="{{ client.image.url }}" class="rounded-circle mb-2" style="width:90px;height:90px;object-fit:cover;" alt="{{ client.name }}">
+        {% else %}
+          <img src="{% static 'images/client1.jpg' %}" class="rounded-circle mb-2" style="width:90px;height:90px;object-fit:cover;" alt="Client Image">
+        {% endif %}
+        <h6 class="fw-bold mb-0">{{ client.name }}</h6>
+        <small class="text-muted">{{ client.designation }}</small>
+      </div>
+    </div>
+    {% empty %}
+      <p class="text-muted">No clients yet. Add from /admin-panel/add-client/</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-white border-top py-4">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <p class="mb-0 text-muted">© {{ now|date:"Y" }} HKState — Where Your Dream Home Begins</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <form method="post" class="d-flex justify-content-end gap-2">
+          {% csrf_token %}
+          <input type="hidden" name="form_type" value="subscribe">
+          <input type="email" name="subscribe_email" class="form-control form-control-sm" placeholder="Email for updates" required style="max-width:260px;">
+          <button class="btn btn-sm btn-outline-primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Auto-dismiss messages -->
+<script>
+setTimeout(() => {
+  document.querySelectorAll('.alert').forEach(el => el.remove());
+}, 4000);
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+/* Colors */
+:root{
+  --hk-blue: #0d6efd;
+  --hk-orange: #ff6a00;
+  --bg-light: #f8fbff;
+}
+
+/* Hero */
+.hero-section{
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-light);
+}
+.hero-img{
+  filter: brightness(0.45);
+  height: 480px;
+  object-fit: cover;
+}
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background: linear-gradient(90deg, rgba(9,30,66,0.35), rgba(9,30,66,0.15));
+}
+
+/* Hero form card (blue) */
+.hero-form{
+  background: linear-gradient(180deg, rgba(13,110,253,0.95), rgba(13,110,253,0.92));
+  border: none;
+  color: #fff;
+  margin-top: 20px;
+}
+.hero-form .form-control{
+  background: rgba(255,255,255,0.95);
+  border: none;
+  padding: 12px 14px;
+  color: #000;
+}
+.hero-form textarea.form-control{
+  resize: vertical;
+}
+.btn-orange{
+  background: var(--hk-orange);
+  color: #fff;
+  border: none;
+}
+.btn-orange:hover{
+  filter: brightness(0.95);
+}
+
+/* Minimal card styles */
+.card{
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Small responsive adjustments */
+@media (max-width: 991px){
+  .hero-img{ height: 420px; }
+  .hero-form{ margin-top: 12px; }
+}
+@media (max-width: 576px){
+  .hero-img{ height: 360px; }
+}
